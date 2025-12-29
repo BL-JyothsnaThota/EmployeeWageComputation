@@ -7,11 +7,16 @@ public class EmployeeWage {
 		System.out.println("Welcome to Employee Wage Computation Program");
 		
 		int WAGE_PER_HOUR = 20;
-        int TOTAL_WORKING_DAYS = 20;
-        int totalWage = 0;
+        int MAX_WORKING_DAYS = 20;
+        int MAX_WORKING_HOURS = 100;
 
-        for (int day = 1; day <= TOTAL_WORKING_DAYS; day++) {
+        int totalEmpHrs = 0;
+        int totalWorkingDays = 0;
 
+        while (totalEmpHrs < MAX_WORKING_HOURS &&
+               totalWorkingDays < MAX_WORKING_DAYS) {
+
+            totalWorkingDays++;
             int empCheck = (int) (Math.random() * 3);
             int empHrs = 0;
 
@@ -26,12 +31,15 @@ public class EmployeeWage {
                     empHrs = 0;
             }
 
-            int dailyWage = empHrs * WAGE_PER_HOUR;
-            totalWage += dailyWage;
-
-            System.out.println("Day " + day + " Wage = " + dailyWage);
+            totalEmpHrs += empHrs;
+            System.out.println("Day " + totalWorkingDays +
+                               " Hours Worked = " + empHrs);
         }
 
-        System.out.println("Total Monthly Wage = " + totalWage);
+        int totalWage = totalEmpHrs * WAGE_PER_HOUR;
+
+        System.out.println("Total Working Days = " + totalWorkingDays);
+        System.out.println("Total Working Hours = " + totalEmpHrs);
+        System.out.println("Total Wage = " + totalWage);
 	}
 }
