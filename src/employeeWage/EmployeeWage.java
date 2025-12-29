@@ -6,6 +6,13 @@ public class EmployeeWage {
 		
 		System.out.println("Welcome to Employee Wage Computation Program");
 		
+		int isPresent = (int) (Math.random() * 2);
+
+        if (isPresent == 1) {
+            System.out.println("Employee is Present");
+        } else {
+            System.out.println("Employee is Absent");
+        }
 		
 	}
 }
