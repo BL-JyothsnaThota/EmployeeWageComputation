@@ -2,44 +2,28 @@ package employeeWage;
 
 public class EmployeeWage {
 
-	public static void main(String[] args) {
-		
-		System.out.println("Welcome to Employee Wage Computation Program");
-		
-		int WAGE_PER_HOUR = 20;
-        int MAX_WORKING_DAYS = 20;
-        int MAX_WORKING_HOURS = 100;
+    public static void main(String[] args) {
 
-        int totalEmpHrs = 0;
-        int totalWorkingDays = 0;
+        System.out.println("Welcome to Employee Wage Computation Program");
 
-        while (totalEmpHrs < MAX_WORKING_HOURS &&
-               totalWorkingDays < MAX_WORKING_DAYS) {
+        // 🔹 Create Company Objects
+        EmpWageBuilder tcs = new EmpWageBuilder("TCS", 20, 20, 100);
+        EmpWageBuilder infosys = new EmpWageBuilder("Infosys", 25, 22, 120);
+        EmpWageBuilder wipro = new EmpWageBuilder("Wipro", 30, 24, 110);
 
-            totalWorkingDays++;
-            int empCheck = (int) (Math.random() * 3);
-            int empHrs = 0;
+        // 🔹 Compute Wages
+        tcs.computeEmployeeWage();
+        infosys.computeEmployeeWage();
+        wipro.computeEmployeeWage();
 
-            switch (empCheck) {
-                case 1:
-                    empHrs = 4;
-                    break;
-                case 2:
-                    empHrs = 8;
-                    break;
-                default:
-                    empHrs = 0;
-            }
+        // 🔹 Display Stored Total Wages
+        System.out.println("Total Wage for " + tcs.getCompanyName()
+                           + " : " + tcs.getTotalWage());
 
-            totalEmpHrs += empHrs;
-            System.out.println("Day " + totalWorkingDays +
-                               " Hours Worked = " + empHrs);
-        }
+        System.out.println("Total Wage for " + infosys.getCompanyName()
+                           + " : " + infosys.getTotalWage());
 
-        int totalWage = totalEmpHrs * WAGE_PER_HOUR;
-
-        System.out.println("Total Working Days = " + totalWorkingDays);
-        System.out.println("Total Working Hours = " + totalEmpHrs);
-        System.out.println("Total Wage = " + totalWage);
-	}
+        System.out.println("Total Wage for " + wipro.getCompanyName()
+                           + " : " + wipro.getTotalWage());
+    }
 }
